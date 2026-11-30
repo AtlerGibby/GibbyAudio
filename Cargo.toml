@@ -1,0 +1,27 @@
+[package]
+name = "Test0"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+bevy = { version = "0.20", default-features = true,  features = ["dynamic_linking"] }
+# avian3d = { version = "0.7" }
+bevy_rapier3d = { version = "0.37.0", features = ["debug-render-3d"] }
+symphonia = { version = "0.5.5"}
+crossbeam-channel = { version = "0.5"}
+rand = { version = "0.10.2" }
+realfft = { version = "3.5.0" }
+
+# Enable a small amount of optimization in the dev profile.
+[profile.dev]
+opt-level = 1
+
+# Enable a large amount of optimization in the dev profile for dependencies.
+[profile.dev.package."*"]
+opt-level = 3
+
+#[lints.rust]
+#dead_code = "allow"
+#unused_variables = "allow"
+#unused_imports = "allow"
+#unused_mut = "allow"
