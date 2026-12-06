@@ -11,7 +11,7 @@ getting into audio programming, but if you want a more official audio solution f
 
 ## Usage Examples
 
-Spawn an entity with a Transform and AudioEmitter componenets:
+Spawn an entity with a Transform and AudioEmitter components:
 ```rust
 fn setup(
     mut gibby_resources: ResMut<gibby_audio::GibbyAudioResources>,
