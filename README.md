@@ -9,6 +9,61 @@ getting into audio programming, but if you want a more official audio solution f
 * Clone this repository
 * `cargo run` in the project directory
 
+## Usage Examples
+
+Spawn an entity with a Transform and AudioEmitter componenets:
+```rust
+fn setup(
+    mut gibby_resources: ResMut<gibby_audio::GibbyAudioResources>,
+    mut commands: Commands,
+) {
+    let example_entity = commands
+        .spawn(Transform::IDENTITY)
+        .insert(gibby_audio::AudioEmitter{
+            audio_processor: 0, // 0, 1, 2, or 3 with 4 audio processors
+            info: gibby_audio::new_audio_emitter_info(
+            &mut gibby_resources, 
+            player_audio_processor,
+            "example".to_string(), // audio file name
+            "wav".to_string(), // audio file extension
+            0.0, // start time
+            false, // play on awake
+            false, // loopable
+            true), // realtime decoding
+            update: false 
+        }).id();
+}
+```
+Spawn an AudioBus with some reverb:
+```rust
+let mut effects_vec: Vec<gibby_audio::AudioEffect> = Default::default();
+effects_vec.push(gibby_audio::AudioEffect::Reverb { 
+    fade: 0.9, 
+    comb_filter_feedback: 0.85, 
+    all_pass_feedback: 0.5, 
+    wet: 1.0, 
+    dry: 0.25 });
+gibby_audio::new_audio_bus(&mut gibby_resources, &mut commands,
+    0, // audio_processor: 0, 1, 2, or 3 with 4 audio processors
+    1, // id, by default 0 is already used by the master bus. You have to manually tack what ids you use
+    0, // send_id: we send the output of this bus to the master bus
+    1.0, // volume
+    gibby_audio::AudioBusOutputType::LR, // The output type is stereo
+    effects_vec); // we can pass in the effects used by the bus here
+```
+
+Spawn a ReverbZone using the AudioBus above:
+```rust
+commands
+    .spawn(gibby_audio::ReverbZone{
+        inner_radius: 5.0,
+        outer_radius: 20.0,
+        reverb_bus: 1,
+        non_reverb_bus: 0
+    })
+    .insert(Transform::IDENTITY);
+```
+
 ## Features
 * 3D spatialization and manual panning options
 * Limit number of AudioEmitters that can play at ounce and set priority level per emitter

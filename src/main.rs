@@ -224,7 +224,7 @@ fn setup_level(
         "wav".to_string());
 
     // Spawn Audio Emitter Balls
-    for x in 0..32 {
+    for x in 0..8 {
 
         let current_audio_processor = 0;
         //if x >= 16 {
