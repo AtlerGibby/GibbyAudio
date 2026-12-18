@@ -1191,20 +1191,20 @@ fn setup(
         //task_pool.spawn(async move {
         let _handle = thread::spawn( move || {
             gibby_audio_processor::async_audio_processor(
-                mixer_sender.clone(),
-                emitter_feedback_sender.clone(),
-                reset_receiver.clone(),
-                start_receiver.clone(),
-                emitter_update_receiver.clone(),
-                emitter_add_receiver.clone(),
-                emitter_remove_receiver.clone(),
-                bus_update_receiver.clone(),
-                bus_add_receiver.clone(),
-                bus_remove_receiver.clone(),
-                emitter_position_receiver.clone(),
-                listener_position_reciever.clone(),
-                new_audio_asset_receiver.clone(),
-                new_audio_decoder_receiver.clone(),
+                mixer_sender,
+                emitter_feedback_sender,
+                reset_receiver,
+                start_receiver,
+                emitter_update_receiver,
+                emitter_add_receiver,
+                emitter_remove_receiver,
+                bus_update_receiver,
+                bus_add_receiver,
+                bus_remove_receiver,
+                emitter_position_receiver,
+                listener_position_reciever,
+                new_audio_asset_receiver,
+                new_audio_decoder_receiver,
             )//.await
         });//.detach();
         
